@@ -1,0 +1,461 @@
+/*
+ * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
+ * - Keep every @import in this top block, above @theme and the rest of the file. Install an
+ *   npm package before @importing its CSS. Never @import a remote URL (web fonts, CDN CSS): the
+ *   build resolves @import from the filesystem. Load those with a <link> in the head() of
+ *   src/routes/__root.tsx and name the family in a --font-* token in @theme inline below.
+ */
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design system definition.
+ *
+ * The design lives in this file: oklch color tokens on the shadcn variables
+ * (--background, --foreground, --primary, --secondary, --muted, --accent, ...) plus
+ * new tokens as needed, font tokens, and custom styles and animations.
+ * --popover colours dropdown, select, menu and popover panels and follows --card;
+ * --accent colours their highlighted item.
+ *
+ * The @theme inline block maps CSS custom properties to Tailwind utility
+ * classes (e.g. --color-primary -> bg-primary, text-primary).
+ *
+ * The :root and .dark blocks define the actual color values using oklch.
+ * All colors MUST use oklch format.
+ *
+ * To add a new semantic color:
+ * 1. Add the variable to :root (light value) and .dark (dark value)
+ * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  --radius: 0.625rem;
+  --background: oklch(0.965 0.018 83);
+  --foreground: oklch(0.31 0.065 27);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.129 0.042 264.695);
+  --popover: var(--card);
+  --popover-foreground: var(--card-foreground);
+  --primary: oklch(0.30 0.095 20);
+  --primary-foreground: oklch(0.984 0.003 247.858);
+  --secondary: oklch(0.968 0.007 247.896);
+  --secondary-foreground: oklch(0.208 0.042 265.755);
+  --muted: oklch(0.968 0.007 247.896);
+  --muted-foreground: oklch(0.554 0.046 257.417);
+  --accent: oklch(0.968 0.007 247.896);
+  --accent-foreground: oklch(0.208 0.042 265.755);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.984 0.003 247.858);
+  --border: oklch(0.929 0.013 255.508);
+  --input: oklch(0.929 0.013 255.508);
+  --ring: oklch(0.704 0.04 256.788);
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --sidebar: oklch(0.984 0.003 247.858);
+  --sidebar-foreground: oklch(0.129 0.042 264.695);
+  --sidebar-primary: oklch(0.208 0.042 265.755);
+  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-accent: oklch(0.968 0.007 247.896);
+  --sidebar-accent-foreground: oklch(0.208 0.042 265.755);
+  --sidebar-border: oklch(0.929 0.013 255.508);
+  --sidebar-ring: oklch(0.704 0.04 256.788);
+}
+
+.dark {
+  color-scheme: dark;
+  --background: oklch(0.129 0.042 264.695);
+  --foreground: oklch(0.984 0.003 247.858);
+  --card: oklch(0.208 0.042 265.755);
+  --card-foreground: oklch(0.984 0.003 247.858);
+  --popover: var(--card);
+  --popover-foreground: var(--card-foreground);
+  --primary: oklch(0.929 0.013 255.508);
+  --primary-foreground: oklch(0.208 0.042 265.755);
+  --secondary: oklch(0.279 0.041 260.031);
+  --secondary-foreground: oklch(0.984 0.003 247.858);
+  --muted: oklch(0.279 0.041 260.031);
+  --muted-foreground: oklch(0.704 0.04 256.788);
+  --accent: oklch(0.279 0.041 260.031);
+  --accent-foreground: oklch(0.984 0.003 247.858);
+  --destructive: oklch(0.704 0.191 22.216);
+  --destructive-foreground: oklch(0.984 0.003 247.858);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.551 0.027 264.364);
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  --sidebar: oklch(0.208 0.042 265.755);
+  --sidebar-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-accent: oklch(0.279 0.041 260.031);
+  --sidebar-accent-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.551 0.027 264.364);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+  }
+}
+
+@theme inline {
+  --color-gold: var(--gold);
+  --color-maroon: var(--maroon);
+  --color-cream: var(--cream);
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Manrope', sans-serif;
+}
+:root {
+  --maroon: oklch(0.27 0.085 19);
+  --maroon-deep: oklch(0.20 0.065 19);
+  --gold: oklch(0.76 0.102 83);
+  --gold-light: oklch(0.86 0.095 87);
+  --cream: oklch(0.965 0.018 83);
+  --ink: oklch(0.32 0.062 28);
+  --soft-ink: oklch(0.48 0.041 42);
+  --petal: oklch(0.73 0.16 61);
+  --flame: oklch(0.95 0.15 92);
+  --ornament-line: oklch(0.69 0.092 76 / .45);
+}
+html { scroll-behavior: smooth; }
+body { margin: 0; font-family: 'Manrope', sans-serif; }
+button, a { -webkit-tap-highlight-color: transparent; }
+button { cursor: pointer; }
+button:disabled { cursor: default; }
+button:focus-visible, a:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 6px; }
+.wedding-page { overflow: clip; background: var(--cream); }
+.wedding-cover { min-height: 100svh; position: relative; isolation: isolate; display: flex; align-items: center; justify-content: center; background: var(--maroon-deep); color: var(--gold); padding: 135px 30px 125px; }
+.cover-wash { position: absolute; inset: 0; z-index: -2; background: radial-gradient(ellipse at center, transparent 0%, var(--maroon-deep) 120%); opacity: .32; }
+.cover-topline { position: absolute; top: 8%; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 16px; font-size: 12px; letter-spacing: 3px; width: 75%; text-align: center; }
+.topline-star { font-size: 29px; opacity: .7; }
+.cover-content { text-align: center; max-width: 730px; width: 100%; position: relative; }
+.blessing-symbol { font-family: 'Noto Serif Devanagari', serif; font-size: 34px; margin-bottom: 19px; }
+.nepali { font-family: 'Noto Serif Devanagari', serif; }
+.cover-nepali { font-size: clamp(25px, 3vw, 39px); margin: 0 0 28px; color: var(--gold-light); }
+.cover-kicker, .eyebrow { font-size: 10px; letter-spacing: 3px; font-weight: 500; }
+.cover-kicker { margin: 0 0 23px; }
+.cover-names { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 400; font-size: clamp(70px, 8.2vw, 116px); line-height: .91; margin: 0; color: var(--gold-light); text-shadow: 0 3px 30px color-mix(in oklch, var(--gold) 12%, transparent); }
+.cover-names > span { display: block; }
+.cover-names .weds { display: flex; align-items: center; justify-content: center; gap: 18px; font-size: 29px; font-style: italic; line-height: 1; margin: 18px 0 19px; color: var(--gold); }
+.weds i { height: 1px; width: 38px; background: var(--ornament-line); }
+.ornament { display: flex; align-items: center; justify-content: center; gap: 10px; color: var(--gold); margin: 28px auto; }
+.ornament span { width: 80px; height: 1px; background: linear-gradient(90deg, transparent, var(--ornament-line)); }
+.ornament span:last-child { transform: rotate(180deg); }
+.ornament svg { width: 64px; height: 27px; animation: ornament-glint 6s ease-in-out infinite; }
+@keyframes ornament-glint { 50% { opacity: .62; transform: scale(1.06); } }
+.ornament.small { margin: 22px auto; }
+.ornament.small span { width: 44px; }
+.full-names { font-family: 'Cormorant Garamond', serif; font-size: 21px; color: var(--gold-light); margin: 0 0 15px; }
+.full-names span { font-style: italic; margin: 0 11px; color: var(--gold); }
+.cover-date { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 12px 0 0; color: var(--gold-light); }
+.cover-date .nepali { font-size: clamp(18px, 2vw, 24px); }
+.cover-date time { font-family: 'Cormorant Garamond', serif; font-size: 20px; }
+.cover-date-divider { width: 24px; height: 1px; background: var(--ornament-line); }
+.cover-location { display: flex; justify-content: center; align-items: center; gap: 8px; font-size: 10px; letter-spacing: 1.7px; margin: 0; }
+.gold-button { min-height: 53px; border: 1px solid var(--gold); background: color-mix(in oklch, var(--maroon) 83%, transparent); color: var(--gold-light); display: inline-flex; align-items: center; justify-content: center; gap: 24px; padding: 0 28px; font-family: 'Manrope', sans-serif; font-size: 10px; font-weight: 500; letter-spacing: 2.5px; text-decoration: none; position: relative; transition: background .3s, box-shadow .3s, transform .3s; }
+.gold-button::before { content: ''; position: absolute; inset: 4px; border: 1px solid var(--ornament-line); pointer-events: none; }
+.gold-button:hover:not(:disabled) { background: var(--maroon); box-shadow: 0 0 30px color-mix(in oklch, var(--gold) 18%, transparent); transform: translateY(-3px); }
+.invitation-button {
+  margin-top: 37px;
+  min-width: 300px;
+  min-height: 64px;
+  overflow: hidden;
+  border-color: var(--gold-light);
+  background: linear-gradient(135deg, var(--gold-light), var(--gold) 52%, oklch(0.82 0.13 78));
+  color: var(--maroon-deep);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2.8px;
+  box-shadow: 0 9px 28px color-mix(in oklch, var(--gold) 30%, transparent), inset 0 1px color-mix(in oklch, white 65%, transparent);
+  animation: invitation-glow 4.2s ease-in-out infinite;
+}
+.invitation-button::before { z-index: 0; inset: 5px; border-color: color-mix(in oklch, var(--maroon) 38%, transparent); }
+.invitation-button::after {
+  content: '';
+  position: absolute;
+  z-index: 0;
+  top: 0;
+  left: -70%;
+  width: 42%;
+  height: 100%;
+  background: linear-gradient(110deg, transparent, color-mix(in oklch, white 55%, transparent), transparent);
+  transform: skewX(-22deg);
+  animation: invitation-shimmer 5.8s ease-in-out infinite;
+  pointer-events: none;
+}
+.invitation-button > * { position: relative; z-index: 1; }
+.invitation-button:hover:not(:disabled) {
+  background: linear-gradient(135deg, oklch(0.94 0.09 88), var(--gold-light) 55%, var(--gold));
+  box-shadow: 0 13px 34px color-mix(in oklch, var(--gold) 42%, transparent);
+  transform: translateY(-3px) scale(1.025);
+}
+@keyframes invitation-glow { 50% { box-shadow: 0 12px 36px color-mix(in oklch, var(--gold) 42%, transparent), inset 0 1px color-mix(in oklch, white 75%, transparent); } }
+@keyframes invitation-shimmer { 0%, 62% { left: -70%; } 85%, 100% { left: 140%; } }
+.button-flower { display: inline-block; font-size: 20px; animation: button-flower-turn 8s linear infinite; }
+@keyframes button-flower-turn { to { transform: rotate(360deg); } }
+.invitation-button svg:last-of-type { animation: button-arrow-nudge 2.4s ease-in-out infinite; }
+@keyframes button-arrow-nudge { 50% { transform: translateY(3px); } }
+.cover-invitation-message { max-width: 640px; margin: 18px auto 0; color: var(--gold-light); font-size: clamp(14px, 1.4vw, 18px); line-height: 1.75; }
+.cover-bottom { position: absolute; bottom: 6.3%; left: 50%; transform: translateX(-50%); width: 75%; display: flex; flex-direction: column; gap: 13px; text-align: center; }
+.cover-bottom .nepali { font-size: 14px; }
+.cover-bottom > span:last-child { font-size: 8px; letter-spacing: 2.7px; opacity: .75; }
+.animation-control { position: absolute; bottom: 28px; right: 32px; border: 1px solid var(--ornament-line); color: var(--gold); background: var(--maroon); border-radius: 50%; width: 32px; height: 32px; display: grid; place-items: center; }
+.cover-florals { position: absolute; inset: 12% 4%; pointer-events: none; color: var(--gold); opacity: .8; }
+.cover-florals span { position: absolute; font-size: clamp(20px, 3vw, 37px); text-shadow: 0 0 18px color-mix(in oklch, var(--petal) 45%, transparent); animation: flower-sway 8s ease-in-out infinite alternate; }
+.cover-florals span:nth-child(1) { top: 0; left: 0; color: var(--petal); }
+.cover-florals span:nth-child(2) { top: 8%; right: 0; animation-delay: -2s; }
+.cover-florals span:nth-child(3) { bottom: 0; left: 2%; animation-delay: -4s; }
+.cover-florals span:nth-child(4) { bottom: 3%; right: 1%; color: var(--petal); animation-delay: -1s; }
+@keyframes flower-sway { to { transform: translate3d(0, 7px, 0) rotate(12deg); } }
+.cover-diyas { position: absolute; z-index: 1; bottom: 13%; left: 0; right: 0; display: flex; justify-content: space-between; padding-inline: clamp(28px, 8vw, 120px); pointer-events: none; }
+.cover-diyas .diya { margin: 0; transform: scale(.72); transform-origin: bottom center; }
+.cover-opening .cover-content { pointer-events: none; }
+.reveal-stage { position: absolute; z-index: 5; inset: 0; display: grid; place-items: center; overflow: hidden; background: color-mix(in oklch, var(--maroon-deep) 93%, transparent); }
+.reveal-frame { position: absolute; inset: 8%; border: 1px solid color-mix(in oklch, var(--gold) 70%, transparent); box-shadow: inset 0 0 0 7px color-mix(in oklch, var(--gold) 13%, transparent), 0 0 55px color-mix(in oklch, var(--gold) 18%, transparent); animation: frame-open 1.6s cubic-bezier(.22, 1, .36, 1) both; }
+.reveal-frame::before { content: ''; position: absolute; inset: 9px; border: 1px solid var(--ornament-line); }
+.reveal-stage .opening-mandala { position: absolute; z-index: 0; left: 50%; top: 50%; width: min(105vw, 850px); height: auto; opacity: .52; animation: mandala-open 1.7s cubic-bezier(.22, 1, .36, 1) both; }
+.reveal-glow { position: absolute; width: min(45vw, 330px); aspect-ratio: 1; border-radius: 50%; background: color-mix(in oklch, var(--gold) 17%, transparent); filter: blur(60px); animation: glow-open 1.7s ease-out both; }
+@keyframes frame-open { from { inset: 22%; opacity: 0; } to { inset: 8%; opacity: 1; } }
+@keyframes mandala-open { from { transform: translate(-50%, -50%) scale(.12) rotate(-35deg); opacity: 0; } to { transform: translate(-50%, -50%) scale(1.05) rotate(0); opacity: .52; } }
+@keyframes glow-open { from { transform: scale(.2); opacity: 0; } to { transform: scale(1.4); opacity: .75; } }
+.petal-field { pointer-events: none; position: fixed; inset: 0; z-index: 6; overflow: hidden; }
+.petal-field i { position: absolute; left: var(--left); top: -30px; animation: petal-fall var(--duration) var(--delay) linear infinite; }
+.petal { width: 7px; height: 12px; background: var(--petal); border-radius: 80% 10% 70% 20%; opacity: .45; }
+.rose-petal { background: oklch(0.78 0.12 18); }
+.marigold-petal { width: 8px; height: 9px; border-radius: 45% 55% 40% 60%; }
+.dust { width: 3px; height: 3px; border-radius: 50%; background: var(--gold-light); box-shadow: 0 0 9px var(--gold); opacity: .55; }
+@keyframes petal-fall { 0% { transform: translate3d(0,-30px,0) rotate(0); opacity: 0; } 8% { opacity: .5; } 90% { opacity: .35; } 100% { transform: translate3d(var(--drift),110vh,0) rotate(330deg); opacity: 0; } }
+.paused i, .motion-paused .mandala, .motion-paused .flame, .motion-paused .ornament svg, .motion-paused .tiny-flower, .motion-paused .details-card::before, .motion-paused .wedding-closing::before, .motion-paused .invitation-button, .motion-paused .invitation-button::after, .motion-paused .button-flower, .motion-paused .invitation-button svg:last-of-type { animation-play-state: paused; }
+.invitation-body { color: var(--ink); position: relative; overflow: hidden; }
+.dhaka-border { height: 15px; background: repeating-linear-gradient(45deg, var(--maroon) 0 5px, var(--gold) 5px 7px, var(--cream) 7px 10px, var(--maroon) 10px 15px); border-top: 3px solid var(--gold); border-bottom: 3px solid var(--gold); }
+.section-inner { max-width: 1020px; margin: auto; text-align: center; padding-inline: 32px; }
+h2 { font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: clamp(36px, 4vw, 54px); line-height: 1.15; margin: 18px 0 26px; }
+.invitation-message { padding-top: 74px; padding-bottom: 45px; }
+.invitation-message .eyebrow { margin-top: 33px; color: var(--soft-ink); }
+.invitation-message h2:focus { outline: none; }
+.invitation-prose { font-family: 'Cormorant Garamond', serif; font-size: 22px; line-height: 1.8; max-width: 705px; margin: auto; color: var(--soft-ink); }
+.invitation-prose strong { color: var(--ink); font-weight: 600; }
+.tiny-flower { display: inline-block; font-size: 32px; color: var(--gold); margin-top: 34px; animation: flower-bob 4.5s ease-in-out infinite; }
+@keyframes flower-bob { 50% { transform: translateY(-5px) rotate(8deg); } }
+.couple-section { position: relative; isolation: isolate; padding-top: 80px; padding-bottom: 95px; }
+.mandala { color: var(--gold); stroke: currentColor; stroke-width: .65; position: absolute; width: 420px; height: 420px; left: calc(50% - 210px); top: 0; opacity: .2; z-index: -1; animation: rotate-mandala 78s linear infinite; }
+@keyframes rotate-mandala { to { transform: rotate(360deg); } }
+.ambient-glints { position: absolute; inset: 4% 5%; overflow: hidden; pointer-events: none; z-index: -1; }
+.ambient-glints i { position: absolute; width: 4px; height: 4px; border-radius: 50%; background: var(--gold-light); box-shadow: 0 0 12px 2px color-mix(in oklch, var(--gold) 55%, transparent); animation: glint-drift 5.5s ease-in-out infinite; }
+.ambient-glints i:nth-child(1) { top: 18%; left: 16%; animation-delay: -1.2s; }
+.ambient-glints i:nth-child(2) { top: 32%; right: 15%; animation-delay: -3.4s; }
+.ambient-glints i:nth-child(3) { top: 55%; left: 8%; animation-delay: -2.1s; }
+.ambient-glints i:nth-child(4) { top: 70%; right: 10%; animation-delay: -.6s; }
+.ambient-glints i:nth-child(5) { top: 84%; left: 29%; animation-delay: -4.1s; }
+.ambient-glints i:nth-child(6) { top: 12%; right: 31%; animation-delay: -2.8s; }
+.ambient-glints i:nth-child(7) { top: 44%; left: 25%; animation-delay: -1.8s; }
+.ambient-glints i:nth-child(8) { top: 60%; right: 27%; animation-delay: -3.8s; }
+@keyframes glint-drift { 0%, 100% { opacity: .12; transform: translate3d(0, 7px, 0) scale(.7); } 50% { opacity: .75; transform: translate3d(0, -9px, 0) scale(1.25); } }
+.couple-section .eyebrow { color: var(--soft-ink); }
+.couple-names { display: flex; align-items: center; justify-content: center; gap: 50px; margin: 40px 0 20px; }
+.couple-names h3 { font-family: 'Cormorant Garamond', serif; font-size: 55px; font-weight: 500; line-height: 1; margin: 0; }
+.couple-names em { display: block; font-size: 29px; font-weight: 400; margin-top: 12px; }
+.couple-heart { color: var(--gold); }
+.couple-quote { font-family: 'Cormorant Garamond', serif; font-size: 21px; font-style: italic; line-height: 1.7; color: var(--soft-ink); }
+.details-section { padding-bottom: 85px; }
+.details-card { position: relative; background: var(--maroon); color: var(--gold-light); border: 1px solid var(--gold); padding: 56px 40px 43px; max-width: 770px; margin: auto; box-shadow: 0 18px 45px color-mix(in oklch, var(--ink) 12%, transparent); }
+.details-card::before { content: ''; position: absolute; inset: 9px; border: 1px solid var(--ornament-line); pointer-events: none; animation: border-glow 7s ease-in-out infinite; }
+@keyframes border-glow { 50% { opacity: .5; inset: 12px; } }
+.details-card > .nepali { font-size: 32px; margin: 0 0 20px; }
+.details-card .eyebrow { font-size: 9px; }
+.details-card h3 { display: flex; align-items: center; justify-content: center; gap: 13px; font-family: 'Cormorant Garamond', serif; font-weight: 400; font-size: 28px; margin: 23px 0 10px; }
+.event-grid { display: grid; grid-template-columns: 1fr 1fr; max-width: 530px; margin: 27px auto 34px; }
+.event-grid > div { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.event-grid > div + div { border-left: 1px solid var(--ornament-line); }
+.event-grid span { font-size: 8px; letter-spacing: 1.8px; }
+.event-grid strong { font-family: 'Cormorant Garamond', 'Noto Serif Devanagari', serif; font-size: 24px; font-weight: 400; }
+.details-location { display: flex; align-items: center; justify-content: center; gap: 9px; font-size: 10px; letter-spacing: 1px; }
+.card-corner { position: absolute; height: 20px; width: 20px; border: 1px solid var(--gold); transform: rotate(45deg); background: var(--maroon); }
+.corner-tl { top: -10px; left: -10px; }.corner-tr { top: -10px; right: -10px; }.corner-bl { bottom: -10px; left: -10px; }.corner-br { bottom: -10px; right: -10px; }
+.wedding-closing { background: var(--maroon); color: var(--gold-light); position: relative; isolation: isolate; text-align: center; padding: 75px 30px 85px; }
+.wedding-closing::before { content: ''; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 50% 35%, color-mix(in oklch, var(--gold) 16%, transparent), transparent 58%); animation: closing-glow 9s ease-in-out infinite alternate; }
+@keyframes closing-glow { to { opacity: .45; transform: scale(1.08); } }
+.closing-inner { position: relative; }
+.closing-inner h2 { font-size: clamp(43px, 5vw, 66px); margin: 28px 0; }
+.closing-inner h2 span { font-style: italic; color: var(--gold); }
+.closing-inner > p:not(.eyebrow):not(.closing-nepali) { font-family: 'Cormorant Garamond', serif; font-size: 21px; line-height: 1.6; }
+.closing-location { display: block; font-size: 10px; letter-spacing: 1.5px; margin-top: 28px; }
+.closing-nepali { margin-top: 35px; font-size: 13px; color: var(--gold); }
+.closing-end { display: block; font-size: 8px; letter-spacing: 3px; margin-top: 45px; }
+.diya { position: relative; width: 70px; margin: 25px auto 35px; }
+.diya svg { width: 70px; fill: var(--maroon); stroke: var(--gold); stroke-width: 1.5; }
+.flame { position: absolute; left: 31px; top: -20px; width: 10px; height: 29px; background: var(--flame); border-radius: 80% 15% 50% 50%; box-shadow: 0 0 20px 6px color-mix(in oklch, var(--gold) 40%, transparent); animation: flicker 2s ease-in-out infinite alternate; }
+@keyframes flicker { from { transform: scale(.92) rotate(-5deg); opacity: .8; } to { transform: scale(1.07) rotate(3deg); opacity: 1; } }
+.back-to-hero {
+  position: fixed;
+  z-index: 20;
+  top: 18px;
+  left: 18px;
+  min-height: 46px;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 0 16px;
+  border: 1px solid var(--ornament-line);
+  background: color-mix(in oklch, var(--cream) 94%, transparent);
+  color: var(--maroon);
+  box-shadow: 0 5px 18px color-mix(in oklch, var(--maroon-deep) 15%, transparent);
+  font-family: 'Manrope', sans-serif;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  transition: background .25s, box-shadow .25s, transform .25s;
+}
+.back-to-hero:hover { background: var(--cream); box-shadow: 0 7px 22px color-mix(in oklch, var(--maroon-deep) 22%, transparent); transform: translateY(-2px); }
+.music-control { position: fixed; right: 25px; bottom: 24px; z-index: 15; }
+.music-button { border-radius: 40px; border: 1px solid var(--gold); background: var(--maroon); color: var(--gold-light); padding: 14px 19px; display: flex; align-items: center; gap: 10px; box-shadow: 0 5px 22px color-mix(in oklch, var(--maroon-deep) 25%, transparent); font-size: 10px; letter-spacing: .3px; }
+.music-waves { display: flex; align-items: center; gap: 2px; height: 17px; margin-left: 3px; }
+.music-waves i { height: 4px; width: 2px; background: var(--gold); }
+.is-playing .music-waves i { animation: wave .8s ease-in-out infinite alternate; }
+.music-waves i:nth-child(2) { animation-delay: -.2s; }.music-waves i:nth-child(3) { animation-delay: -.5s; }.music-waves i:nth-child(4) { animation-delay: -.3s; }
+@keyframes wave { to { height: 16px; } }
+.music-error { max-width: 250px; background: var(--cream); color: var(--ink); padding: 10px; font-size: 12px; border: 1px solid var(--gold); border-radius: 8px; }
+@media (min-width: 1600px) { .cover-content { transform: scale(1.1); } }
+@media (max-width: 640px) {
+  .wedding-cover { padding: 92px 20px 105px; min-height: 100svh; }
+  .cover-topline { top: 5%; font-size: 9px; letter-spacing: 1.4px; gap: 11px; }
+  .topline-star { font-size: 24px; }
+  .cover-nepali { font-size: 26px; margin-bottom: 14px; }
+  .blessing-symbol { font-size: 26px; margin-bottom: 11px; }
+  .cover-kicker { font-size: 8px; letter-spacing: 2px; margin-bottom: 17px; }
+  .cover-names { font-size: clamp(60px, 15vw, 74px); }
+  .cover-names .weds { font-size: 22px; margin: 11px 0; }
+  .cover-content > div:nth-child(2) .ornament { margin: 17px auto; }
+  .full-names { font-size: 16px; }
+  .full-names span { margin: 0 6px; }
+  .cover-date { flex-direction: column; gap: 3px; margin-top: 9px; }
+  .cover-date .nepali { font-size: 19px; }
+  .cover-date time { font-size: 17px; }
+  .cover-location { font-size: 8px; letter-spacing: .9px; }
+  .invitation-button { margin-top: 20px; width: min(100%, 300px); min-width: 0; min-height: 60px; padding-inline: 20px; font-size: 10px; gap: 18px; }
+  .cover-invitation-message { max-width: 430px; margin-top: 13px; font-size: 15px; line-height: 1.6; }
+  .cover-bottom { bottom: 4%; gap: 7px; }
+  .cover-bottom .nepali { font-size: 12px; }
+  .cover-bottom > span:last-child { font-size: 6px; letter-spacing: 1.6px; }
+  .animation-control { bottom: 22px; right: 22px; }
+  .cover-florals { inset: 11% 3%; }
+  .cover-florals span { font-size: 21px; }
+  .cover-diyas { bottom: 10%; padding-inline: 5px; }
+  .cover-diyas .diya { transform: scale(.52); }
+  .petal-field i:nth-child(n + 9) { display: none; }
+  .section-inner { padding-inline: 25px; }
+  .invitation-message { padding-top: 45px; }
+  .eyebrow { font-size: 8px; letter-spacing: 2px; line-height: 1.8; }
+  .invitation-prose { font-size: 20px; line-height: 1.7; }
+  .couple-section { padding-top: 55px; padding-bottom: 60px; }
+  .couple-names { flex-direction: column; gap: 16px; margin-top: 35px; }
+  .couple-names h3 { font-size: 40px; }
+  .couple-names em { font-size: 22px; }
+  .couple-heart { width: 20px; }
+  .mandala { width: 350px; height: 350px; left: calc(50% - 175px); }
+  .ambient-glints { inset: 3% 2%; }
+  .couple-quote { font-size: 19px; }
+  .details-card { padding: 35px 20px 30px; }
+  .details-card h3 { flex-direction: column; gap: 9px; font-size: 28px; }
+  .details-card h3 svg { width: 15px; }
+  .event-grid { gap: 0; margin-bottom: 27px; }
+  .event-grid strong { font-size: 19px; }
+  .event-grid span { font-size: 7px; letter-spacing: 1px; }
+  .details-location { font-size: 9px; letter-spacing: .3px; }
+  .details-section { padding-bottom: 60px; }
+  .wedding-closing { padding: 70px 30px 90px; }
+  .desktop-break { display: none; }
+  .back-to-hero { top: 12px; left: 12px; min-height: 44px; padding-inline: 13px; }
+  .music-control { bottom: 16px; right: 16px; }
+  .music-button { padding: 13px 16px; font-size: 9px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .petal-field { display: none; }
+  .reveal-stage { background: var(--maroon-deep); }
+}
+
+
+.reveal-stage { position: fixed; inset: 0; z-index: 9999; display: grid;
+  place-items: center; overflow: hidden; background: #3b0710; }
+.reveal-stage > div { grid-area: 1 / 1; position: relative; inset: auto; margin: 0; }
+.reveal-stage > .ceremonial-background,
+.reveal-stage > .ceremonial-particles { position: absolute; inset: 0; }
+.ceremonial-background { background:
+  repeating-conic-gradient(#d4af3712 0 6deg, transparent 6deg 18deg),
+  radial-gradient(circle, #6e1020, #240308 75%); }
+.ceremonial-glow { width: 80vmin; height: 80vmin; border-radius: 50%;
+  background: radial-gradient(circle, #f3cf7566, transparent 68%); }
+.opening-mandala { width: 112vmin; height: 112vmin; stroke: #c9a14a;
+  opacity: .28; animation: spin 40s linear infinite; }
+.ceremonial-ring { width: 82vmin; height: 82vmin; border-radius: 50%;
+  border: 2px solid #d4af37; box-shadow: 0 0 35px #d4af3766; }
+.shubha-vivaha { display: block; white-space: nowrap; line-height: 1.6;
+  font: 700 clamp(3rem, 14vw, 10rem)/1.6 'Noto Serif Devanagari', serif;
+  color: #f6d98b; text-shadow: 0 0 30px #d4af37aa; }
+.ceremonial-particles i { position: absolute; width: 5px; height: 5px;
+  border-radius: 50%; background: #f6d98b; box-shadow: 0 0 10px #f6d98b;
+  animation: rise 3s ease-out both; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes rise { from { opacity: 0; transform: translateY(20px); }
+  50% { opacity: 1; } to { opacity: 0; transform: translateY(-50px); } }
