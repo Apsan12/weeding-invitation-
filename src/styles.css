@@ -216,44 +216,32 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--gold-light); ou
 .gold-button:hover:not(:disabled) { background: var(--maroon); box-shadow: 0 0 30px color-mix(in oklch, var(--gold) 18%, transparent); transform: translateY(-3px); }
 .invitation-button {
   margin-top: 37px;
-  min-width: 300px;
-  min-height: 64px;
-  overflow: hidden;
+  min-width: 292px;
+  min-height: 62px;
+  border-radius: 2px;
   border-color: var(--gold-light);
-  background: linear-gradient(135deg, var(--gold-light), var(--gold) 52%, oklch(0.82 0.13 78));
-  color: var(--maroon-deep);
-  font-size: 11px;
+  background: linear-gradient(180deg, var(--cream), oklch(0.92 0.04 83));
+  color: var(--maroon);
+  font-size: 12px;
   font-weight: 700;
-  letter-spacing: 2.8px;
-  box-shadow: 0 9px 28px color-mix(in oklch, var(--gold) 30%, transparent), inset 0 1px color-mix(in oklch, white 65%, transparent);
-  animation: invitation-glow 4.2s ease-in-out infinite;
+  letter-spacing: 2.4px;
+  box-shadow: 0 8px 24px color-mix(in oklch, var(--maroon-deep) 34%, transparent), inset 0 1px color-mix(in oklch, white 80%, transparent);
+  animation: invitation-glow 5s ease-in-out infinite;
 }
-.invitation-button::before { z-index: 0; inset: 5px; border-color: color-mix(in oklch, var(--maroon) 38%, transparent); }
-.invitation-button::after {
-  content: '';
-  position: absolute;
-  z-index: 0;
-  top: 0;
-  left: -70%;
-  width: 42%;
-  height: 100%;
-  background: linear-gradient(110deg, transparent, color-mix(in oklch, white 55%, transparent), transparent);
-  transform: skewX(-22deg);
-  animation: invitation-shimmer 5.8s ease-in-out infinite;
-  pointer-events: none;
-}
+.invitation-button::before { z-index: 0; inset: 5px; border-color: color-mix(in oklch, var(--gold) 58%, var(--maroon) 42%); }
 .invitation-button > * { position: relative; z-index: 1; }
 .invitation-button:hover:not(:disabled) {
-  background: linear-gradient(135deg, oklch(0.94 0.09 88), var(--gold-light) 55%, var(--gold));
-  box-shadow: 0 13px 34px color-mix(in oklch, var(--gold) 42%, transparent);
-  transform: translateY(-3px) scale(1.025);
+  background: var(--gold-light);
+  box-shadow: 0 10px 28px color-mix(in oklch, var(--gold) 28%, transparent);
+  transform: translateY(-2px);
 }
-@keyframes invitation-glow { 50% { box-shadow: 0 12px 36px color-mix(in oklch, var(--gold) 42%, transparent), inset 0 1px color-mix(in oklch, white 75%, transparent); } }
-@keyframes invitation-shimmer { 0%, 62% { left: -70%; } 85%, 100% { left: 140%; } }
-.button-flower { display: inline-block; font-size: 20px; animation: button-flower-turn 8s linear infinite; }
-@keyframes button-flower-turn { to { transform: rotate(360deg); } }
-.invitation-button svg:last-of-type { animation: button-arrow-nudge 2.4s ease-in-out infinite; }
-@keyframes button-arrow-nudge { 50% { transform: translateY(3px); } }
+@keyframes invitation-glow {
+  50% { box-shadow: 0 0 0 4px color-mix(in oklch, var(--gold) 12%, transparent), 0 9px 25px color-mix(in oklch, var(--maroon-deep) 32%, transparent); }
+}
+.button-flower { position: absolute !important; left: 21px; display: inline-block; font-size: 18px; animation: button-flower-pulse 4s ease-in-out infinite; }
+@keyframes button-flower-pulse { 50% { opacity: .7; transform: scale(.9); } }
+.invitation-button svg:last-of-type { position: absolute; right: 21px; transition: transform .3s; }
+.invitation-button:hover:not(:disabled) svg:last-of-type { transform: translateY(2px); }
 .cover-invitation-message { max-width: 640px; margin: 18px auto 0; color: var(--gold-light); font-size: clamp(14px, 1.4vw, 18px); line-height: 1.75; }
 .cover-bottom { position: absolute; bottom: 6.3%; left: 50%; transform: translateX(-50%); width: 75%; display: flex; flex-direction: column; gap: 13px; text-align: center; }
 .cover-bottom .nepali { font-size: 14px; }
@@ -391,7 +379,9 @@ h2 { font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: clam
   .cover-date .nepali { font-size: 19px; }
   .cover-date time { font-size: 17px; }
   .cover-location { font-size: 8px; letter-spacing: .9px; }
-  .invitation-button { margin-top: 20px; width: min(100%, 300px); min-width: 0; min-height: 60px; padding-inline: 20px; font-size: 10px; gap: 18px; }
+  .invitation-button { margin-top: 20px; width: min(100%, 300px); min-width: 0; min-height: 60px; padding-inline: 20px; font-size: 11px; }
+  .button-flower { left: 16px; }
+  .invitation-button svg:last-of-type { right: 16px; }
   .cover-invitation-message { max-width: 430px; margin-top: 13px; font-size: 15px; line-height: 1.6; }
   .cover-bottom { bottom: 4%; gap: 7px; }
   .cover-bottom .nepali { font-size: 12px; }

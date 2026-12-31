@@ -316,40 +316,99 @@ function WeddingInvitation() {
             BACK
           </button>
 
-          <Reveal className="invitation-message section-inner">
-            <Ornament />
-            <p className="eyebrow">WITH THE BLESSINGS OF OUR FAMILIES</p>
-            <h2 ref={headingRef} tabIndex={-1}>We Cordially Invite You</h2>
-            <p className="invitation-prose">
-              With the blessings of the Almighty and of our respected elders, relatives and
-              well-wishers, we, the Neupane family, cordially invite you and
-              your family to grace the auspicious wedding of our beloved children,{' '}
-              <strong className="couple-highlight">{wedding.bride}</strong> and{' '}
-              <strong className="couple-highlight">{wedding.groom}</strong>.
-            </p>
-            <p className="invitation-prose nepali" lang="ne">
-              भगवानको कृपा तथा हाम्रा आदरणीय , परिवारजन, आफन्तहरू एवं
-              शुभचिन्तकहरूको माया र आशीर्वादसहित, आयुष्मती{' '}
-              <strong className="couple-highlight">{wedding.bride}</strong> र आयुष्मान्{' '}
-              <strong className="couple-highlight">{wedding.groom}</strong> को शुभ विवाहको
-              पावन अवसरमा यहाँलाई सपरिवार उपस्थित भई नवदम्पतीलाई आशीर्वाद प्रदान
-              गरिदिनुहुन हार्दिक निमन्त्रणा गर्दछौँ।
-            </p>
-            <p className="invitation-prose">
-              Your gracious presence will add warmth and happiness to our celebration. We
-              would be deeply honoured to have you with us as we bless the couple on their
-              new journey together.
-            </p>
-            <p className="invitation-prose nepali" lang="ne">
-              यहाँको गरिमामय उपस्थितिले हाम्रो पारिवारिक खुशीलाई अझ विशेष बनाउनेछ।
-            </p>
-            <div className="family-invitation-signature">
-              <p className="eyebrow">WITH RESPECT & LOVE</p>
-              <p className="family-signature nepali" lang="ne">सादर निमन्त्रणा</p>
-              <p className="family-signature-sub">The Neupane Family</p>
-            </div>
-            <span className="tiny-flower" aria-hidden="true">❋</span>
-          </Reveal>
+    <Reveal className="rx">
+  <style>{`
+    .rx { padding: 4rem 1rem; }
+    .rx-card { position: relative; overflow: hidden; isolation: isolate;
+      max-width: 760px; margin: 0 auto; text-align: center; color: #fbeccb;
+      padding: 5.5rem clamp(1.5rem, 7vw, 4.5rem) 3.5rem;
+      background: radial-gradient(ellipse at 50% 0, #9c1830, #5a0818 45%, #25030a);
+      border: 3px solid #d4af37; border-radius: 28px;
+      box-shadow: inset 0 0 0 8px #3d0511, inset 0 0 0 10px #d4af37aa,
+        0 30px 80px #2a030b99, 0 0 45px #d4af3755; }
+    .rx-card .mandala.rx-mandala { position: absolute; z-index: -1; top: -230px; left: 50%;
+      width: 520px; height: 520px; margin-left: -260px; stroke: #e8c466;
+      opacity: .22; animation: rx-spin 60s linear infinite; }
+    .rx-toran { position: absolute; top: 12px; left: 16px; right: 16px;
+      display: flex; justify-content: space-between; }
+    .rx-toran i { width: 4%; max-width: 22px; aspect-ratio: 1; border-radius: 50%;
+      background: radial-gradient(circle, #ffe069, #f59a12 55%, #b94a05);
+      box-shadow: 0 0 8px #f59a1288; }
+    .rx-toran i:nth-child(even) { transform: translateY(14px) scale(.8); }
+    .rx-corner { position: absolute; width: 56px; height: 56px; color: #f0cf75;
+      font-size: 2rem; display: grid; place-items: center; }
+    .rx-om { display: inline-grid; place-items: center; width: 82px; height: 82px;
+      border-radius: 50%; font-size: 2.6rem; color: #4a0712;
+      background: radial-gradient(circle at 35% 30%, #fff3c4, #d9a637 70%);
+      box-shadow: 0 0 0 5px #5a0818, 0 0 0 7px #d4af37, 0 0 35px #f3c75f99; }
+    .rx .eyebrow { color: #f0cf75; }
+    .rx-card h2 { font: 700 clamp(2.1rem, 8vw, 3.5rem)/1.2 Georgia, serif;
+      color: #ffe9ad; text-shadow: 0 3px 18px #0008; margin: .5rem 0 1.5rem; }
+    .rx-text { line-height: 1.95; font-size: 1.08rem; margin: 1.25rem 0; }
+    .rx-card .couple-highlight { color: #ffe29a; }
+    .rx-hero .couple-highlight { display: block; padding: .5rem 0;
+      font: 700 clamp(2.3rem, 10vw, 4rem)/1.3 Georgia, serif;
+      background: linear-gradient(100deg, #b8862b, #fff6cf, #d4a13a, #fff6cf, #b8862b);
+      background-size: 250% 100%; -webkit-background-clip: text; background-clip: text;
+      color: transparent; animation: rx-shine 5s linear infinite; }
+    .rx-panel { margin: 2rem 0; padding: 1.75rem 1.25rem; line-height: 2.3;
+      font-family: 'Noto Serif Devanagari', serif; color: #4a1018;
+      background: linear-gradient(#fff8e6, #f3dfb2); border-radius: 120px 120px 14px 14px;
+      padding-top: 3rem; box-shadow: 0 0 0 4px #5a0818, 0 0 0 6px #d4af37; }
+    .rx-panel .couple-highlight { color: #8a1026; }
+    .rx .family-signature { font-size: 1.8rem; color: #ffe29a; margin: .25rem 0; }
+    @keyframes rx-spin { to { transform: rotate(360deg); } }
+    @keyframes rx-shine { to { background-position: -250% 0; } }
+    .motion-paused .rx * { animation-play-state: paused; }
+    @media (prefers-reduced-motion: reduce) { .rx * { animation: none !important; } }
+  `}</style>
+
+  <div className="rx-card">
+    <Mandala className="rx-mandala" />
+    <div className="rx-toran" aria-hidden="true">
+      {Array.from({ length: 17 }, (_, i) => <i key={i} />)}
+    </div>
+    {[{ top: 40, left: 12 }, { top: 40, right: 12 },
+      { bottom: 12, left: 12 }, { bottom: 12, right: 12 }].map((pos, i) => (
+      <span key={i} className="rx-corner" style={pos} aria-hidden="true">❋</span>
+    ))}
+
+    <div className="rx-om" aria-hidden="true">ॐ</div>
+    <Ornament />
+    <p className="eyebrow">WITH THE BLESSINGS OF OUR FAMILIES</p>
+    <h2 ref={headingRef} tabIndex={-1}>We Cordially Invite You</h2>
+
+    <p className="rx-text rx-hero">
+      With the blessings of the Almighty and of our respected elders, relatives and
+      well-wishers, we, the Neupane family, cordially invite you and
+      your family to grace the auspicious wedding of our beloved daughter,{' '}
+      <strong className="couple-highlight">{wedding.bride}</strong> .{' '}
+    </p>
+
+    <p className="rx-text rx-panel" lang="ne">
+      भगवानको कृपा तथा हाम्रा आदरणीय , परिवारजन, आफन्तहरू एवं
+      शुभचिन्तकहरूको माया र आशीर्वादसहित, आयुष्मती{' '}
+      <strong className="couple-highlight">{wedding.bride}</strong> र आयुष्मान्{' '}
+      <strong className="couple-highlight">{wedding.groom}</strong> को शुभ विवाहको
+      पावन अवसरमा यहाँलाई सपरिवार उपस्थित भई नवदम्पतीलाई आशीर्वाद प्रदान
+      गरिदिनुहुन हार्दिक निमन्त्रणा गर्दछौँ।
+    </p>
+
+    <p className="rx-text">
+      Your gracious presence will add warmth and happiness to our celebration. We
+      would be deeply honoured to have you with us as we bless the couple on their
+      new journey together.
+    </p>
+    <p className="rx-text nepali" lang="ne">
+      यहाँको गरिमामय उपस्थितिले हाम्रो पारिवारिक खुशीलाई अझ विशेष बनाउनेछ।
+    </p>
+
+    <Ornament small />
+    <p className="eyebrow">WITH RESPECT & LOVE</p>
+    <p className="family-signature nepali" lang="ne">सादर निमन्त्रणा</p>
+    <p className="family-signature-sub">The Neupane Family</p>
+  </div>
+</Reveal>
 
           <Reveal className="couple-section section-inner">
             <Mandala />
