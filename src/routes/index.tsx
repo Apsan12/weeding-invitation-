@@ -224,7 +224,23 @@ function WeddingInvitation() {
             <span>✿</span><span>❋</span><span>✿</span><span>❋</span><span>✿</span><span>❋</span>
           </div>
           <div className="cover-topline">
-            <span>A CELEBRATION OF LOVE & TRADITION</span>
+         <span
+  className="nepali"
+  lang="ne"
+  style={{
+    display: 'block',
+    width: '100%',
+    textAlign: 'center',
+    fontSize: 'clamp(1.6rem, 6vw, 3rem)',
+    fontWeight: 400,
+    lineHeight: 1.3,
+    letterSpacing: 0,
+    color: '#f6d98b',
+    textShadow: '0 0 18px #d4af37aa',
+  }}
+>
+  ॥ ॐ श्री गणेशाय नमः ॥
+</span>
             <span className="topline-star">✧</span>
           </div>
 
@@ -410,23 +426,60 @@ function WeddingInvitation() {
   </div>
 </Reveal>
 
-          <Reveal className="couple-section section-inner">
-            <Mandala />
-            <AmbientGlints />
-            <p className="eyebrow">A BEAUTIFUL BEGINNING</p>
-            <div className="couple-names">
-              <h3><strong>Apsana</strong> <em>Neupane</em></h3>
-              <Heart className="couple-heart" size={26} strokeWidth={1} />
-              <h3><strong>Sushan</strong> <em>Shrestha</em></h3>
-            </div>
-            <Ornament small />
-            <p className="couple-quote">Two hearts, two families, one beautiful beginning.</p>
-            <p className="couple-quote nepali" lang="ne">दुई मुटु, दुई परिवार, एउटा सुन्दर सुरुवात।</p>
-            <p className="couple-quote">
-              Together, they begin a new journey filled with love, companionship, and
-              countless beautiful moments.
-            </p>
-          </Reveal>
+{false && (
+<Reveal className="couple-section section-inner lk">
+  <style>{`
+    .lk .lk-panel { position: relative; max-width: 780px; margin: 0 auto; overflow: hidden;
+      text-align: center; background: #fff8ea; color: #4a1018;
+      box-shadow: 0 24px 60px #2a030b44; }
+    .lk-band { height: 28px; background:
+      conic-gradient(from 45deg, #b3122f 25%, #f2b134 0 50%, #2b1a1a 0 75%, #fff1cf 0)
+      0 0 / 28px 28px; }
+    .lk-body { padding: 3rem clamp(1.25rem, 6vw, 4rem); }
+    .lk .eyebrow { color: #9a6b14; }
+    .lk-knot { display: block; width: 100%; height: auto; margin: 1rem 0 1.5rem; }
+    .lk-knot path { fill: none; stroke-width: 5; stroke-linecap: round;
+      stroke-dasharray: 1; animation: lk-tie 5s ease-in-out infinite alternate; }
+    .lk .lk-quote { font: 400 clamp(2rem, 8vw, 3.4rem)/1.3 Georgia, serif;
+      color: #8a1026; margin: 0 0 1.25rem; }
+    .lk .lk-nepali { font: 700 clamp(1.35rem, 5vw, 2rem)/2 'Noto Serif Devanagari', serif;
+      color: #6b0f1f; border-block: 1px solid #b98a2e; padding: .75rem 0; }
+    .lk .lk-text { max-width: 30rem; margin: 1.75rem auto 0; line-height: 2; font-size: 1.08rem; }
+    @keyframes lk-tie { from { stroke-dashoffset: 1; } 55%, to { stroke-dashoffset: 0; } }
+    .motion-paused .lk * { animation-play-state: paused; }
+    @media (prefers-reduced-motion: reduce) { .lk * { animation: none !important; } }
+  `}</style>
+
+  <AmbientGlints />
+
+  <div className="lk-panel">
+    <div className="lk-band" aria-hidden="true" />
+    <div className="lk-body">
+      <p className="eyebrow">A BEAUTIFUL BEGINNING</p>
+      {/* <div className="couple-names">
+        <h3><strong>Apsana</strong> <em>Neupane</em></h3>
+        <Heart className="couple-heart" size={26} strokeWidth={1} />
+        <h3><strong>Sushan</strong> <em>Shrestha</em></h3>
+      </div> */}
+
+      <svg className="lk-knot" viewBox="0 0 600 140" aria-hidden="true">
+        <path pathLength="1" stroke="#b3122f"
+          d="M0 70C110 10 190 130 280 80C350 40 340 10 300 20C255 32 270 110 340 100" />
+        <path pathLength="1" stroke="#d9a12c"
+          d="M600 70C490 10 410 130 320 80C250 40 260 10 300 20C345 32 330 110 260 100" />
+      </svg>
+
+      <p className="lk-quote">Two hearts, two families, one beautiful beginning.</p>
+      <p className="lk-nepali" lang="ne">दुई मुटु, दुई परिवार, एउटा सुन्दर सुरुवात।</p>
+      <p className="lk-text">
+        Together, they begin a new journey filled with love, companionship, and
+        countless beautiful moments.
+      </p>
+    </div>
+    <div className="lk-band" aria-hidden="true" />
+  </div>
+</Reveal>
+)}
 
           <Reveal className="details-section section-inner">
             <div className="details-card">
