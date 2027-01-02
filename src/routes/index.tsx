@@ -3,6 +3,7 @@ import { useState, useEffect, useRef, type CSSProperties, type ReactNode } from 
 import { motion, useReducedMotion, AnimatePresence } from 'motion/react';
 import { ArrowDown, ArrowUp, CalendarDays, Heart, MapPin, Pause, Sparkles } from 'lucide-react';
 import { MusicPlayer, type MusicPlayerHandle } from '@/components/wedding/MusicPlayer';
+import { GaneshJi } from '@/components/ui/ganeshji';
 
 export const wedding = {
   bride: 'Apsana Neupane',
@@ -149,14 +150,23 @@ function CinematicOpening() {
         animate={{ opacity: 1, scale: 1 }}
         transition={{ delay: 0.3, duration: 1.4, ease }}
       />
-      <motion.div
-        initial={{ opacity: 0, scale: 0.7, filter: 'blur(12px)' }}
-        animate={{ opacity: 1, scale: 1, filter: 'blur(0px)' }}
-        transition={{ delay: 0.6, duration: 1.25, ease }}
+      <div
+        style={{
+          position: 'absolute', inset: 0, zIndex: 3, display: 'flex',
+          flexDirection: 'column', alignItems: 'center', justifyContent: 'center',
+        }}
       >
-        {/* The only text in the opening */}
-        <span className="shubha-vivaha" lang="ne">शुभ विवाह</span>
-      </motion.div>
+        <GaneshJi opening />
+        <motion.div
+          initial={{ opacity: 0, scale: 0.7, filter: 'blur(12px)' }}
+          animate={{ opacity: 1, scale: 1, filter: 'blur(0px)' }}
+          transition={{ delay: 0.9, duration: 1.25, ease }}
+        >
+          <span className="shubha-vivaha" lang="ne" style={{ position: 'static' }}>
+            शुभ विवाह
+          </span>
+        </motion.div>
+      </div>
       <div className="ceremonial-particles">
         {Array.from({ length: 18 }, (_, i) => (
           <i
@@ -251,7 +261,7 @@ function WeddingInvitation() {
             transition={{ duration: 0.9 }}
           >
             <div>
-              <div className="blessing-symbol" aria-hidden="true">ॐ</div>
+              <GaneshJi />
               <p className="nepali cover-nepali" lang="ne">शुभ विवाह</p>
               <p className="cover-kicker">TOGETHER WITH OUR FAMILIES</p>
             </div>
@@ -396,8 +406,7 @@ function WeddingInvitation() {
 
     <p className="rx-text rx-hero">
       With the blessings of the Almighty and of our respected elders, relatives and
-      well-wishers, we, the Neupane family, cordially invite you and
-      your family to grace the auspicious wedding of our beloved daughter,{' '}
+      well-wishers, we, the Neupane family, cordially invite you to grace the auspicious wedding of our beloved daughter,{' '}
       <strong className="couple-highlight">{wedding.bride}</strong> .{' '}
     </p>
 
