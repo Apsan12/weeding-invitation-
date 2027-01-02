@@ -63,6 +63,17 @@ const css = `
   15% { opacity: 1; }
   to { opacity: 0; transform: translate(18px, calc(var(--size) * 1.35)) rotate(320deg); } }
 
+@media (max-width: 600px) {
+  .gj { --size: clamp(92px, min(30vw, 15svh), 130px);
+    margin: calc(var(--size) * .18) auto; }
+  .gj.opening { --size: min(46vw, 24svh); margin-bottom: 48px; }
+  .gj .gj-rays { inset: -24%; }
+  .gj .gj-lotus { inset: -16%; width: 132%; height: 132%; }
+  .gj .gj-spark { inset: -18%; font-size: 12px; }
+  .gj .gj-medal { border-width: 3px; }
+  .gj .gj-petal, .gj .gj-ripple { display: none; }
+}
+
 .motion-paused .gj, .motion-paused .gj *, .motion-paused .gj *::before,
 .motion-paused .gj *::after { animation-play-state: paused; }
 @media (prefers-reduced-motion: reduce) {
